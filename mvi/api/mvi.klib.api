@@ -1,0 +1,166 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.anatero.kmp:mvi>
+open annotation class com.anatero.kmp.mvi/MviDiApi : kotlin/Annotation { // com.anatero.kmp.mvi/MviDiApi|null[0]
+    constructor <init>() // com.anatero.kmp.mvi/MviDiApi.<init>|<init>(){}[0]
+}
+
+final enum class com.anatero.kmp.mvi/ErrorReason : kotlin/Enum<com.anatero.kmp.mvi/ErrorReason> { // com.anatero.kmp.mvi/ErrorReason|null[0]
+    enum entry NotAllowed // com.anatero.kmp.mvi/ErrorReason.NotAllowed|null[0]
+    enum entry NotFound // com.anatero.kmp.mvi/ErrorReason.NotFound|null[0]
+    enum entry Server // com.anatero.kmp.mvi/ErrorReason.Server|null[0]
+    enum entry Unknown // com.anatero.kmp.mvi/ErrorReason.Unknown|null[0]
+
+    final val entries // com.anatero.kmp.mvi/ErrorReason.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.anatero.kmp.mvi/ErrorReason> // com.anatero.kmp.mvi/ErrorReason.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.anatero.kmp.mvi/ErrorReason // com.anatero.kmp.mvi/ErrorReason.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.anatero.kmp.mvi/ErrorReason> // com.anatero.kmp.mvi/ErrorReason.values|values#static(){}[0]
+}
+
+abstract interface com.anatero.kmp.mvi/MviObserver { // com.anatero.kmp.mvi/MviObserver|null[0]
+    open fun onCleared(com.anatero.kmp.mvi/MVIViewModel<*, *>) // com.anatero.kmp.mvi/MviObserver.onCleared|onCleared(com.anatero.kmp.mvi.MVIViewModel<*,*>){}[0]
+    open fun onCreated(com.anatero.kmp.mvi/MVIViewModel<*, *>, kotlin/Any?) // com.anatero.kmp.mvi/MviObserver.onCreated|onCreated(com.anatero.kmp.mvi.MVIViewModel<*,*>;kotlin.Any?){}[0]
+    open fun onLoadStarted(com.anatero.kmp.mvi/MVIViewModel<*, *>) // com.anatero.kmp.mvi/MviObserver.onLoadStarted|onLoadStarted(com.anatero.kmp.mvi.MVIViewModel<*,*>){}[0]
+    open fun onLoadStopped(com.anatero.kmp.mvi/MVIViewModel<*, *>, kotlin/Throwable?) // com.anatero.kmp.mvi/MviObserver.onLoadStopped|onLoadStopped(com.anatero.kmp.mvi.MVIViewModel<*,*>;kotlin.Throwable?){}[0]
+    open fun onState(com.anatero.kmp.mvi/MVIViewModel<*, *>, kotlin/Any?, kotlin/Any?) // com.anatero.kmp.mvi/MviObserver.onState|onState(com.anatero.kmp.mvi.MVIViewModel<*,*>;kotlin.Any?;kotlin.Any?){}[0]
+}
+
+abstract class <#A: kotlin/Any?, #B: kotlin/Any?> com.anatero.kmp.mvi/MVIViewModel : androidx.lifecycle/ViewModel { // com.anatero.kmp.mvi/MVIViewModel|null[0]
+    constructor <init>() // com.anatero.kmp.mvi/MVIViewModel.<init>|<init>(){}[0]
+
+    final val state // com.anatero.kmp.mvi/MVIViewModel.state|{}state[0]
+        final fun <get-state>(): kotlinx.coroutines.flow/StateFlow<#A> // com.anatero.kmp.mvi/MVIViewModel.state.<get-state>|<get-state>(){}[0]
+    final val uiState // com.anatero.kmp.mvi/MVIViewModel.uiState|{}uiState[0]
+        final fun <get-uiState>(): kotlinx.coroutines.flow/StateFlow<#A> // com.anatero.kmp.mvi/MVIViewModel.uiState.<get-uiState>|<get-uiState>(){}[0]
+
+    abstract fun handleEvent(#B) // com.anatero.kmp.mvi/MVIViewModel.handleEvent|handleEvent(1:1){}[0]
+    abstract fun initialState(): #A // com.anatero.kmp.mvi/MVIViewModel.initialState|initialState(){}[0]
+    final fun <#A1: kotlin/Any?> (kotlinx.coroutines.flow/Flow<#A1>).stateInWhileSubscribed(#A1): kotlinx.coroutines.flow/StateFlow<#A1> // com.anatero.kmp.mvi/MVIViewModel.stateInWhileSubscribed|stateInWhileSubscribed@kotlinx.coroutines.flow.Flow<0:0>(0:0){0§<kotlin.Any?>}[0]
+    final fun attachObserver(com.anatero.kmp.mvi/MviObserver) // com.anatero.kmp.mvi/MVIViewModel.attachObserver|attachObserver(com.anatero.kmp.mvi.MviObserver){}[0]
+    final fun reload() // com.anatero.kmp.mvi/MVIViewModel.reload|reload(){}[0]
+    final fun update(kotlin/Function1<#A, #A>) // com.anatero.kmp.mvi/MVIViewModel.update|update(kotlin.Function1<1:0,1:0>){}[0]
+    open fun load(): kotlinx.coroutines.flow/Flow<*> // com.anatero.kmp.mvi/MVIViewModel.load|load(){}[0]
+}
+
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.anatero.kmp.mvi/Snapshots { // com.anatero.kmp.mvi/Snapshots|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, kotlinx.coroutines.flow/StateFlow<#A>, kotlin/Function1<#A, #B>) // com.anatero.kmp.mvi/Snapshots.<init>|<init>(kotlinx.coroutines.CoroutineScope;kotlinx.coroutines.flow.StateFlow<1:0>;kotlin.Function1<1:0,1:1>){}[0]
+
+    final fun current(): #B // com.anatero.kmp.mvi/Snapshots.current|current(){}[0]
+    final fun subscribe(kotlin/Function0<kotlin/Unit>): kotlin/Function0<kotlin/Unit> // com.anatero.kmp.mvi/Snapshots.subscribe|subscribe(kotlin.Function0<kotlin.Unit>){}[0]
+}
+
+open class com.anatero.kmp.mvi/ReasonException : kotlin/Exception { // com.anatero.kmp.mvi/ReasonException|null[0]
+    constructor <init>(com.anatero.kmp.mvi/ErrorReason, kotlin/String? = ..., kotlin/Throwable? = ...) // com.anatero.kmp.mvi/ReasonException.<init>|<init>(com.anatero.kmp.mvi.ErrorReason;kotlin.String?;kotlin.Throwable?){}[0]
+
+    final val reason // com.anatero.kmp.mvi/ReasonException.reason|{}reason[0]
+        final fun <get-reason>(): com.anatero.kmp.mvi/ErrorReason // com.anatero.kmp.mvi/ReasonException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+sealed class <#A: out kotlin/Any?> com.anatero.kmp.mvi/ScreenState { // com.anatero.kmp.mvi/ScreenState|null[0]
+    final class <#A1: kotlin/Any?> Content : com.anatero.kmp.mvi/ScreenState<#A1> { // com.anatero.kmp.mvi/ScreenState.Content|null[0]
+        constructor <init>(#A1, kotlin/Boolean = ..., com.anatero.kmp.mvi/ScreenState.Failure? = ...) // com.anatero.kmp.mvi/ScreenState.Content.<init>|<init>(1:0;kotlin.Boolean;com.anatero.kmp.mvi.ScreenState.Failure?){}[0]
+
+        final val data // com.anatero.kmp.mvi/ScreenState.Content.data|{}data[0]
+            final fun <get-data>(): #A1 // com.anatero.kmp.mvi/ScreenState.Content.data.<get-data>|<get-data>(){}[0]
+        final val failure // com.anatero.kmp.mvi/ScreenState.Content.failure|{}failure[0]
+            final fun <get-failure>(): com.anatero.kmp.mvi/ScreenState.Failure? // com.anatero.kmp.mvi/ScreenState.Content.failure.<get-failure>|<get-failure>(){}[0]
+        final val refreshing // com.anatero.kmp.mvi/ScreenState.Content.refreshing|{}refreshing[0]
+            final fun <get-refreshing>(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Content.refreshing.<get-refreshing>|<get-refreshing>(){}[0]
+
+        final fun component1(): #A1 // com.anatero.kmp.mvi/ScreenState.Content.component1|component1(){}[0]
+        final fun component2(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Content.component2|component2(){}[0]
+        final fun component3(): com.anatero.kmp.mvi/ScreenState.Failure? // com.anatero.kmp.mvi/ScreenState.Content.component3|component3(){}[0]
+        final fun copy(#A1 = ..., kotlin/Boolean = ..., com.anatero.kmp.mvi/ScreenState.Failure? = ...): com.anatero.kmp.mvi/ScreenState.Content<#A1> // com.anatero.kmp.mvi/ScreenState.Content.copy|copy(1:0;kotlin.Boolean;com.anatero.kmp.mvi.ScreenState.Failure?){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Content.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.anatero.kmp.mvi/ScreenState.Content.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.anatero.kmp.mvi/ScreenState.Content.toString|toString(){}[0]
+    }
+
+    final class Error : com.anatero.kmp.mvi/ScreenState.Failure { // com.anatero.kmp.mvi/ScreenState.Error|null[0]
+        constructor <init>(com.anatero.kmp.mvi/ErrorReason) // com.anatero.kmp.mvi/ScreenState.Error.<init>|<init>(com.anatero.kmp.mvi.ErrorReason){}[0]
+
+        final val reason // com.anatero.kmp.mvi/ScreenState.Error.reason|{}reason[0]
+            final fun <get-reason>(): com.anatero.kmp.mvi/ErrorReason // com.anatero.kmp.mvi/ScreenState.Error.reason.<get-reason>|<get-reason>(){}[0]
+
+        final fun component1(): com.anatero.kmp.mvi/ErrorReason // com.anatero.kmp.mvi/ScreenState.Error.component1|component1(){}[0]
+        final fun copy(com.anatero.kmp.mvi/ErrorReason = ...): com.anatero.kmp.mvi/ScreenState.Error // com.anatero.kmp.mvi/ScreenState.Error.copy|copy(com.anatero.kmp.mvi.ErrorReason){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Error.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.anatero.kmp.mvi/ScreenState.Error.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.anatero.kmp.mvi/ScreenState.Error.toString|toString(){}[0]
+    }
+
+    final class Offline : com.anatero.kmp.mvi/ScreenState.Failure { // com.anatero.kmp.mvi/ScreenState.Offline|null[0]
+        constructor <init>(kotlin/Boolean = ...) // com.anatero.kmp.mvi/ScreenState.Offline.<init>|<init>(kotlin.Boolean){}[0]
+
+        final val retrying // com.anatero.kmp.mvi/ScreenState.Offline.retrying|{}retrying[0]
+            final fun <get-retrying>(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Offline.retrying.<get-retrying>|<get-retrying>(){}[0]
+
+        final fun component1(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Offline.component1|component1(){}[0]
+        final fun copy(kotlin/Boolean = ...): com.anatero.kmp.mvi/ScreenState.Offline // com.anatero.kmp.mvi/ScreenState.Offline.copy|copy(kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Offline.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.anatero.kmp.mvi/ScreenState.Offline.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.anatero.kmp.mvi/ScreenState.Offline.toString|toString(){}[0]
+    }
+
+    sealed class Failure : com.anatero.kmp.mvi/ScreenState<kotlin/Nothing> // com.anatero.kmp.mvi/ScreenState.Failure|null[0]
+
+    final object Loading : com.anatero.kmp.mvi/ScreenState<kotlin/Nothing> { // com.anatero.kmp.mvi/ScreenState.Loading|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.anatero.kmp.mvi/ScreenState.Loading.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.anatero.kmp.mvi/ScreenState.Loading.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.anatero.kmp.mvi/ScreenState.Loading.toString|toString(){}[0]
+    }
+}
+
+final val com.anatero.kmp.mvi/dataOrNull // com.anatero.kmp.mvi/dataOrNull|@com.anatero.kmp.mvi.ScreenState<0:0>{0§<kotlin.Any?>}dataOrNull[0]
+    final fun <#A1: kotlin/Any?> (com.anatero.kmp.mvi/ScreenState<#A1>).<get-dataOrNull>(): #A1? // com.anatero.kmp.mvi/dataOrNull.<get-dataOrNull>|<get-dataOrNull>@com.anatero.kmp.mvi.ScreenState<0:0>(){0§<kotlin.Any?>}[0]
+
+final fun (kotlin/Throwable).com.anatero.kmp.mvi/toFailure(): com.anatero.kmp.mvi/ScreenState.Failure // com.anatero.kmp.mvi/toFailure|toFailure@kotlin.Throwable(){}[0]
+final fun <#A: kotlin/Any?> (com.anatero.kmp.mvi/ScreenState<#A>).com.anatero.kmp.mvi/failed(kotlin/Throwable): com.anatero.kmp.mvi/ScreenState<#A> // com.anatero.kmp.mvi/failed|failed@com.anatero.kmp.mvi.ScreenState<0:0>(kotlin.Throwable){0§<kotlin.Any?>}[0]
+final fun <#A: kotlin/Any?> (com.anatero.kmp.mvi/ScreenState<#A>).com.anatero.kmp.mvi/loadingAgain(): com.anatero.kmp.mvi/ScreenState<#A> // com.anatero.kmp.mvi/loadingAgain|loadingAgain@com.anatero.kmp.mvi.ScreenState<0:0>(){0§<kotlin.Any?>}[0]
+
+// Targets: [ios, wasmJs]
+open annotation class com.anatero.kmp.mvi/WebExport : kotlin/Annotation { // com.anatero.kmp.mvi/WebExport|null[1]
+    constructor <init>() // com.anatero.kmp.mvi/WebExport.<init>|<init>(){}[1]
+}
+
+// Targets: [js]
+final class <#A: kotlin/Any?, #B: kotlin/Any?> com.anatero.kmp.mvi/ViewModelHandler { // com.anatero.kmp.mvi/ViewModelHandler|null[0]
+    final fun dispatch(#B) // com.anatero.kmp.mvi/ViewModelHandler.dispatch|dispatch(1:1){}[0]
+    final fun dispose() // com.anatero.kmp.mvi/ViewModelHandler.dispose|dispose(){}[0]
+    final fun getState(): #A // com.anatero.kmp.mvi/ViewModelHandler.getState|getState(){}[0]
+    final fun subscribe(kotlin/Function0<kotlin/Unit>): kotlin/Function0<kotlin/Unit> // com.anatero.kmp.mvi/ViewModelHandler.subscribe|subscribe(kotlin.Function0<kotlin.Unit>){}[0]
+}
+
+// Targets: [js]
+final class com.anatero.kmp.mvi/ScreenStateParts { // com.anatero.kmp.mvi/ScreenStateParts|null[0]
+    constructor <init>(kotlin/String, kotlin/Any?, kotlin/Boolean, kotlin/Boolean, kotlin/String?, kotlin/Boolean) // com.anatero.kmp.mvi/ScreenStateParts.<init>|<init>(kotlin.String;kotlin.Any?;kotlin.Boolean;kotlin.Boolean;kotlin.String?;kotlin.Boolean){}[0]
+
+    final val data // com.anatero.kmp.mvi/ScreenStateParts.data|{}data[0]
+        final fun <get-data>(): kotlin/Any? // com.anatero.kmp.mvi/ScreenStateParts.data.<get-data>|<get-data>(){}[0]
+    final val reason // com.anatero.kmp.mvi/ScreenStateParts.reason|{}reason[0]
+        final fun <get-reason>(): kotlin/String? // com.anatero.kmp.mvi/ScreenStateParts.reason.<get-reason>|<get-reason>(){}[0]
+    final val refreshFailed // com.anatero.kmp.mvi/ScreenStateParts.refreshFailed|{}refreshFailed[0]
+        final fun <get-refreshFailed>(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenStateParts.refreshFailed.<get-refreshFailed>|<get-refreshFailed>(){}[0]
+    final val refreshing // com.anatero.kmp.mvi/ScreenStateParts.refreshing|{}refreshing[0]
+        final fun <get-refreshing>(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenStateParts.refreshing.<get-refreshing>|<get-refreshing>(){}[0]
+    final val retrying // com.anatero.kmp.mvi/ScreenStateParts.retrying|{}retrying[0]
+        final fun <get-retrying>(): kotlin/Boolean // com.anatero.kmp.mvi/ScreenStateParts.retrying.<get-retrying>|<get-retrying>(){}[0]
+    final val status // com.anatero.kmp.mvi/ScreenStateParts.status|{}status[0]
+        final fun <get-status>(): kotlin/String // com.anatero.kmp.mvi/ScreenStateParts.status.<get-status>|<get-status>(){}[0]
+}
+
+// Targets: [js]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> com.anatero.kmp.mvi/viewModelHandler(kotlin/Function0<com.anatero.kmp.mvi/MVIViewModel<#A, #B>>): com.anatero.kmp.mvi/ViewModelHandler<#A, #B> // com.anatero.kmp.mvi/viewModelHandler|viewModelHandler(kotlin.Function0<com.anatero.kmp.mvi.MVIViewModel<0:0,0:1>>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+
+// Targets: [js]
+final fun com.anatero.kmp.mvi/screenStateFrom(kotlin/String, kotlin/Any?, kotlin/Boolean, kotlin/Boolean, kotlin/String?, kotlin/Boolean): kotlin/Any // com.anatero.kmp.mvi/screenStateFrom|screenStateFrom(kotlin.String;kotlin.Any?;kotlin.Boolean;kotlin.Boolean;kotlin.String?;kotlin.Boolean){}[0]
+
+// Targets: [js]
+final fun com.anatero.kmp.mvi/screenStateOf(kotlin/Any?): com.anatero.kmp.mvi/ScreenStateParts // com.anatero.kmp.mvi/screenStateOf|screenStateOf(kotlin.Any?){}[0]

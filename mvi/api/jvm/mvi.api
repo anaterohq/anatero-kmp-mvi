@@ -1,0 +1,114 @@
+public final class com/anatero/kmp/mvi/ErrorReason : java/lang/Enum {
+	public static final field NotAllowed Lcom/anatero/kmp/mvi/ErrorReason;
+	public static final field NotFound Lcom/anatero/kmp/mvi/ErrorReason;
+	public static final field Server Lcom/anatero/kmp/mvi/ErrorReason;
+	public static final field Unknown Lcom/anatero/kmp/mvi/ErrorReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/anatero/kmp/mvi/ErrorReason;
+	public static fun values ()[Lcom/anatero/kmp/mvi/ErrorReason;
+}
+
+public abstract class com/anatero/kmp/mvi/MVIViewModel : androidx/lifecycle/ViewModel {
+	public fun <init> ()V
+	public final fun attachObserver (Lcom/anatero/kmp/mvi/MviObserver;)V
+	protected final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getUiState ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun handleEvent (Ljava/lang/Object;)V
+	public abstract fun initialState ()Ljava/lang/Object;
+	protected fun load ()Lkotlinx/coroutines/flow/Flow;
+	protected final fun reload ()V
+	protected final fun stateInWhileSubscribed (Lkotlinx/coroutines/flow/Flow;Ljava/lang/Object;)Lkotlinx/coroutines/flow/StateFlow;
+	protected final fun update (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract interface annotation class com/anatero/kmp/mvi/MviDiApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/anatero/kmp/mvi/MviObserver {
+	public fun onCleared (Lcom/anatero/kmp/mvi/MVIViewModel;)V
+	public fun onCreated (Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Object;)V
+	public fun onLoadStarted (Lcom/anatero/kmp/mvi/MVIViewModel;)V
+	public fun onLoadStopped (Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Throwable;)V
+	public fun onState (Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Object;Ljava/lang/Object;)V
+}
+
+public final class com/anatero/kmp/mvi/MviObserver$DefaultImpls {
+	public static fun onCleared (Lcom/anatero/kmp/mvi/MviObserver;Lcom/anatero/kmp/mvi/MVIViewModel;)V
+	public static fun onCreated (Lcom/anatero/kmp/mvi/MviObserver;Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Object;)V
+	public static fun onLoadStarted (Lcom/anatero/kmp/mvi/MviObserver;Lcom/anatero/kmp/mvi/MVIViewModel;)V
+	public static fun onLoadStopped (Lcom/anatero/kmp/mvi/MviObserver;Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Throwable;)V
+	public static fun onState (Lcom/anatero/kmp/mvi/MviObserver;Lcom/anatero/kmp/mvi/MVIViewModel;Ljava/lang/Object;Ljava/lang/Object;)V
+}
+
+public class com/anatero/kmp/mvi/ReasonException : java/lang/Exception {
+	public fun <init> (Lcom/anatero/kmp/mvi/ErrorReason;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Lcom/anatero/kmp/mvi/ErrorReason;Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getReason ()Lcom/anatero/kmp/mvi/ErrorReason;
+}
+
+public abstract class com/anatero/kmp/mvi/ScreenState {
+}
+
+public final class com/anatero/kmp/mvi/ScreenState$Content : com/anatero/kmp/mvi/ScreenState {
+	public fun <init> (Ljava/lang/Object;ZLcom/anatero/kmp/mvi/ScreenState$Failure;)V
+	public synthetic fun <init> (Ljava/lang/Object;ZLcom/anatero/kmp/mvi/ScreenState$Failure;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Z
+	public final fun component3 ()Lcom/anatero/kmp/mvi/ScreenState$Failure;
+	public final fun copy (Ljava/lang/Object;ZLcom/anatero/kmp/mvi/ScreenState$Failure;)Lcom/anatero/kmp/mvi/ScreenState$Content;
+	public static synthetic fun copy$default (Lcom/anatero/kmp/mvi/ScreenState$Content;Ljava/lang/Object;ZLcom/anatero/kmp/mvi/ScreenState$Failure;ILjava/lang/Object;)Lcom/anatero/kmp/mvi/ScreenState$Content;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getFailure ()Lcom/anatero/kmp/mvi/ScreenState$Failure;
+	public final fun getRefreshing ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/anatero/kmp/mvi/ScreenState$Error : com/anatero/kmp/mvi/ScreenState$Failure {
+	public fun <init> (Lcom/anatero/kmp/mvi/ErrorReason;)V
+	public final fun component1 ()Lcom/anatero/kmp/mvi/ErrorReason;
+	public final fun copy (Lcom/anatero/kmp/mvi/ErrorReason;)Lcom/anatero/kmp/mvi/ScreenState$Error;
+	public static synthetic fun copy$default (Lcom/anatero/kmp/mvi/ScreenState$Error;Lcom/anatero/kmp/mvi/ErrorReason;ILjava/lang/Object;)Lcom/anatero/kmp/mvi/ScreenState$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/anatero/kmp/mvi/ErrorReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/anatero/kmp/mvi/ScreenState$Failure : com/anatero/kmp/mvi/ScreenState {
+}
+
+public final class com/anatero/kmp/mvi/ScreenState$Loading : com/anatero/kmp/mvi/ScreenState {
+	public static final field INSTANCE Lcom/anatero/kmp/mvi/ScreenState$Loading;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/anatero/kmp/mvi/ScreenState$Offline : com/anatero/kmp/mvi/ScreenState$Failure {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/anatero/kmp/mvi/ScreenState$Offline;
+	public static synthetic fun copy$default (Lcom/anatero/kmp/mvi/ScreenState$Offline;ZILjava/lang/Object;)Lcom/anatero/kmp/mvi/ScreenState$Offline;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRetrying ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/anatero/kmp/mvi/ScreenStateKt {
+	public static final fun failed (Lcom/anatero/kmp/mvi/ScreenState;Ljava/lang/Throwable;)Lcom/anatero/kmp/mvi/ScreenState;
+	public static final fun getDataOrNull (Lcom/anatero/kmp/mvi/ScreenState;)Ljava/lang/Object;
+	public static final fun loadingAgain (Lcom/anatero/kmp/mvi/ScreenState;)Lcom/anatero/kmp/mvi/ScreenState;
+	public static final fun toFailure (Ljava/lang/Throwable;)Lcom/anatero/kmp/mvi/ScreenState$Failure;
+}
+
+public final class com/anatero/kmp/mvi/Snapshots {
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lkotlinx/coroutines/flow/StateFlow;Lkotlin/jvm/functions/Function1;)V
+	public final fun current ()Ljava/lang/Object;
+	public final fun subscribe (Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+}
+
