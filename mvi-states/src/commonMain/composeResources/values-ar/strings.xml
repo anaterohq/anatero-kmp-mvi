@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">جارٍ التحميل</string>
+    <string name="state_retry">إعادة المحاولة</string>
+    <string name="state_go_back">رجوع</string>
+    <string name="state_offline_title">أنت غير متصل</string>
+    <string name="state_offline_body">تحقق من اتصالك. ستُعاد تحميل هذه الشاشة تلقائيًا عند عودة الاتصال.</string>
+    <string name="state_error_not_found_title">لم يعد هذا موجودًا</string>
+    <string name="state_error_not_found_body">ربما حُذف، أو أن الرابط غير صحيح.</string>
+    <string name="state_error_not_allowed_title">ليس لديك صلاحية الوصول إلى هذا</string>
+    <string name="state_error_not_allowed_body">اطلب من أحد أعضاء الفريق منحك الوصول، أو سجّل الدخول بحساب آخر.</string>
+    <string name="state_error_server_title">حدث خطأ من جهتنا</string>
+    <string name="state_error_server_body">حاول مرة أخرى بعد قليل. إذا استمر ذلك، تواصل مع الدعم.</string>
+    <string name="state_error_unknown_title">تعذّر التحميل</string>
+    <string name="state_error_unknown_body">حاول مرة أخرى. إذا استمر ذلك، تواصل مع الدعم.</string>
+    <string name="state_refresh_offline">تعذّر التحديث. تحقق من اتصالك.</string>
+    <string name="state_refresh_failed">تعذّر التحديث. حاول مرة أخرى.</string>
+</resources>

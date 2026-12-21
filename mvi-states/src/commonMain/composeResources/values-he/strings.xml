@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">טוען</string>
+    <string name="state_retry">לנסות שוב</string>
+    <string name="state_go_back">חזרה</string>
+    <string name="state_offline_title">אין חיבור לאינטרנט</string>
+    <string name="state_offline_body">כדאי לבדוק את החיבור. המסך ייטען מחדש מעצמו ברגע שהחיבור יחזור.</string>
+    <string name="state_error_not_found_title">זה כבר לא כאן</string>
+    <string name="state_error_not_found_body">ייתכן שזה נמחק, או שהקישור שגוי.</string>
+    <string name="state_error_not_allowed_title">אין לך גישה לזה</string>
+    <string name="state_error_not_allowed_body">אפשר לבקש ממישהו בצוות לתת לך גישה, או להתחבר עם חשבון אחר.</string>
+    <string name="state_error_server_title">משהו השתבש אצלנו</string>
+    <string name="state_error_server_body">כדאי לנסות שוב בעוד רגע. אם זה ממשיך לקרות, אפשר לפנות לתמיכה.</string>
+    <string name="state_error_unknown_title">לא הצלחנו לטעון</string>
+    <string name="state_error_unknown_body">כדאי לנסות שוב. אם זה ממשיך לקרות, אפשר לפנות לתמיכה.</string>
+    <string name="state_refresh_offline">הרענון נכשל. כדאי לבדוק את החיבור.</string>
+    <string name="state_refresh_failed">הרענון נכשל. כדאי לנסות שוב.</string>
+</resources>

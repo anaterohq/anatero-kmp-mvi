@@ -4,7 +4,10 @@ plugins {
 }
 
 kotlin {
-    js { binaries.executable() }
+    js {
+        browser()
+        binaries.executable()
+    }
     wasmJs { binaries.executable() }
 
     sourceSets {

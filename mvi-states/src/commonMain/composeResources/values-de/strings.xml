@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">Wird geladen</string>
+    <string name="state_retry">Erneut versuchen</string>
+    <string name="state_go_back">Zurück</string>
+    <string name="state_offline_title">Sie sind offline</string>
+    <string name="state_offline_body">Prüfen Sie Ihre Verbindung. Dieser Bildschirm lädt von selbst neu, sobald Sie wieder online sind.</string>
+    <string name="state_error_not_found_title">Das gibt es nicht mehr</string>
+    <string name="state_error_not_found_body">Es wurde vielleicht gelöscht, oder der Link ist falsch.</string>
+    <string name="state_error_not_allowed_title">Sie haben keinen Zugriff darauf</string>
+    <string name="state_error_not_allowed_body">Bitten Sie jemanden im Team um Zugriff, oder melden Sie sich mit einem anderen Konto an.</string>
+    <string name="state_error_server_title">Bei uns ist etwas schiefgelaufen</string>
+    <string name="state_error_server_body">Versuchen Sie es gleich noch einmal. Wenn es weiter passiert, wenden Sie sich an den Support.</string>
+    <string name="state_error_unknown_title">Konnte nicht geladen werden</string>
+    <string name="state_error_unknown_body">Versuchen Sie es noch einmal. Wenn es weiter passiert, wenden Sie sich an den Support.</string>
+    <string name="state_refresh_offline">Aktualisieren fehlgeschlagen. Prüfen Sie Ihre Verbindung.</string>
+    <string name="state_refresh_failed">Aktualisieren fehlgeschlagen. Versuchen Sie es noch einmal.</string>
+</resources>
