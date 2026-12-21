@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">Chargement</string>
+    <string name="state_retry">Réessayer</string>
+    <string name="state_go_back">Retour</string>
+    <string name="state_offline_title">Vous êtes hors ligne</string>
+    <string name="state_offline_body">Vérifiez votre connexion. Cet écran se recharge tout seul dès que vous êtes de nouveau en ligne.</string>
+    <string name="state_error_not_found_title">Ce contenu n’existe plus</string>
+    <string name="state_error_not_found_body">Il a peut-être été supprimé, ou le lien est erroné.</string>
+    <string name="state_error_not_allowed_title">Vous n’avez pas accès à ce contenu</string>
+    <string name="state_error_not_allowed_body">Demandez à quelqu’un de l’équipe de vous donner accès, ou connectez-vous avec un autre compte.</string>
+    <string name="state_error_server_title">Un problème est survenu de notre côté</string>
+    <string name="state_error_server_body">Réessayez dans un instant. Si cela continue, contactez le support.</string>
+    <string name="state_error_unknown_title">Impossible de charger ce contenu</string>
+    <string name="state_error_unknown_body">Réessayez. Si cela continue, contactez le support.</string>
+    <string name="state_refresh_offline">Impossible d’actualiser. Vérifiez votre connexion.</string>
+    <string name="state_refresh_failed">Impossible d’actualiser. Réessayez.</string>
+</resources>
