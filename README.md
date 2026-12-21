@@ -180,7 +180,7 @@ fun <S, E> viewModelOf(type: JsClass<*>, params: Array<Any?>): ViewModelHandler<
 - `screenStateOf` reads a `ScreenState` in parts; `screenStateFrom` builds one, for stories.
 - `Snapshots` is the same collect-while-subscribed snapshot for any other `StateFlow` the bridge hands React.
 
-The React half is the npm package `@anaterohq/mvi-react` in [`react/`](react): `createUseViewModel(viewModelOf)`, pages kept for Back (`Keep`, `disposeParked`), state kept on the history entry (`useEntryState`), and Kotlin values read without a copy per render (`list`, `map`, `set`, `num`, and `screenStates({ screenStateOf, screenStateFrom })` for `loadable`).
+The React half is the npm package `@anatero/mvi-react` in [`react/`](react), at the same version as mvi (`npm install @anatero/mvi-react`): `createUseViewModel(viewModelOf)`, pages kept for Back (`Keep`, `disposeParked`), state kept on the history entry (`useEntryState`), and Kotlin values read without a copy per render (`list`, `map`, `set`, `num`, and `screenStates({ screenStateOf, screenStateFrom })` for `loadable`).
 
 ## Dev tools
 
