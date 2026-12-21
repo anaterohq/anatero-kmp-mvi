@@ -7,6 +7,8 @@ plugins {
 group = "com.anatero.cmp"
 
 kotlin {
+    wasmJs { binaries.executable() }
+
     sourceSets {
         commonMain.dependencies {
             api(project(":mvi"))
