@@ -7,13 +7,12 @@
 [![API reference](https://javadoc.io/badge2/com.anatero.kmp/mvi/API%20reference.svg)](https://javadoc.io/doc/com.anatero.kmp/mvi)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-`MVIViewModel`, the base of every screen's ViewModel, and `ScreenState`, the four states of a screen that loads data, on Android, iOS, desktop and web, with the Compose views that draw those states.
+`MVIViewModel`, the base of every screen's ViewModel, and `ScreenState`, the four states of a screen that loads data, on Android, iOS, desktop and web.
 
 | Artifact | Package | What it holds |
 |---|---|---|
 | `com.anatero.kmp:mvi` | `com.anatero.kmp.mvi` | `MVIViewModel`, `ScreenState`, `MviObserver` and the React bridge's pieces. No DI dependency and no Compose, so it fits any app. |
 | `com.anatero.kmp:mvi-koin` | `com.anatero.kmp.mvi.koin` | Optional, for apps on Koin: `koinMviViewModel()`, which hands a screen its ViewModel with Koin's observer attached. |
-| `com.anatero.cmp:mvi-states` | `com.anatero.cmp.mvi` | Optional, for Compose screens: draws a `ScreenState`, loading, content, error and offline, with Retry, in ten languages. See [Draw the states](#draw-the-states). |
 
 `mvi-koin` is an adapter, not a requirement: an app wires its ViewModels however it likes. Another framework (Metro, Kodein, Hilt) can get an adapter of its own, `mvi-<framework>`, doing the same with `attachObserver`.
 
@@ -32,13 +31,10 @@ kotlin.sourceSets.commonMain.dependencies {
 
     // optional, only for apps on Koin:
     implementation("com.anatero.kmp:mvi-koin:1.0.0") // or anatero.mvi.koin, once the catalog lists 1.0.0
-
-    // optional, to draw ScreenState in Compose:
-    implementation("com.anatero.cmp:mvi-states:1.0.0") // or anatero.mvi.states, once the catalog lists 1.0.0
 }
 ```
 
-Targets: `android · iosArm64 · iosSimulatorArm64 · jvm · wasmJs · js`. `mvi-states` has no `js`: it is Compose, and a React app draws its own states.
+Targets: `android · iosArm64 · iosSimulatorArm64 · jvm · wasmJs · js`.
 
 ## Use
 
@@ -133,35 +129,7 @@ override fun load() = api.watchProject(id)
 
 - `Content(data, refreshing, failure)`: a reload that fails keeps the data on screen and sets `failure`, for a banner.
 - `Error(reason)` and `Offline(retrying)` are the two `Failure`s. `failed(e)` picks one: `Offline` for `OfflineException` (from `com.anatero.kmp:connectivity`, which this library depends on), `Error(reason)` for a `ReasonException`, `Error(Unknown)` for anything else. Never show an exception's message.
-- `retryWhenOnline` (connectivity) reloads by itself once the network is back. `com.anatero.cmp:mvi-states` draws the four states.
-
-### Draw the states
-
-Each screen that loads data needs the same three views besides its content, worded the same way and translated. Without a shared set, each screen, and each agent, writes its own. `com.anatero.cmp:mvi-states` has them once, themed by `MaterialTheme`, so a project's design system restyles them. Strings: English, Arabic, German, Spanish, French, Hebrew, Hindi, Japanese, Portuguese and Chinese.
-
-```kotlin
-ScreenStateContent(state.project, onRetry = { onEvent(ProjectUiEvent.Retry) }, onLeave = onBack) { project ->
-    ProjectContent(project)
-}
-```
-
-- Loading fills the content's space with `LocalLoadingIndicator`, a progress indicator after 300 ms by default. Provide your own loader once, at the app's root, to use it everywhere.
-- Error says what went wrong, with Retry, and "Go back" when retrying won't help and you pass `onLeave`.
-- Offline says the device is offline and that the screen reloads by itself, with a Retry button that shows progress.
-- Content that failed to reload stays, under a `RefreshFailedBanner`.
-
-Use `LoadingState`, `ErrorState`, `OfflineState` and `FailureState` directly when a screen draws its own `when`. Don't use them for screens that don't load data.
-
-Every state names its parts with [`com.anatero.cmp:automation-context`](https://github.com/anaterohq/anatero-cmp-automation-context), so tests and probe find them in every language:
-
-| State | Context | Parts |
-|---|---|---|
-| `LoadingState` | `loading_state` | `indicator` |
-| `ErrorState` | `error_state` | `title_text`, `message_text`, `retry_button`, `leave_button` |
-| `OfflineState` | `offline_state` | `title_text`, `message_text`, `retry_button` |
-| `RefreshFailedBanner` | `refresh_failed_banner` | `message_text`, `retry_button` |
-
-Inside a screen's own context the ids join it: Retry on a failed Home is `home_screen_error_state_retry_button` (`probe tap --id home_screen_error_state_retry_button`). Pass `id` to tell two states on one screen apart.
+- `retryWhenOnline` (connectivity) reloads by itself once the network is back. Drawing the four states is the app's: its own views, words and languages.
 
 ## React on the web
 
