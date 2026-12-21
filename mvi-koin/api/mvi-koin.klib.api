@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.anatero.kmp:mvi-koin>
+final inline fun <#A: reified com.anatero.kmp.mvi/MVIViewModel<*, *>> com.anatero.kmp.mvi.koin/koinMviViewModel(org.koin.core.qualifier/Qualifier?, androidx.lifecycle/ViewModelStoreOwner?, kotlin/String?, org.koin.core.scope/Scope?, noinline kotlin/Function0<org.koin.core.parameter/ParametersHolder>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): #A // com.anatero.kmp.mvi.koin/koinMviViewModel|koinMviViewModel(org.koin.core.qualifier.Qualifier?;androidx.lifecycle.ViewModelStoreOwner?;kotlin.String?;org.koin.core.scope.Scope?;kotlin.Function0<org.koin.core.parameter.ParametersHolder>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<com.anatero.kmp.mvi.MVIViewModel<*,*>>}[0]

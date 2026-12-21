@@ -1,0 +1,10 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+local.properties
+*.iml
+.DS_Store
+*.tgz
+local.properties
+react/dist/
