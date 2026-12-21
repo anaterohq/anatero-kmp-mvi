@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">正在加载</string>
+    <string name="state_retry">重试</string>
+    <string name="state_go_back">返回</string>
+    <string name="state_offline_title">你已离线</string>
+    <string name="state_offline_body">请检查网络连接。恢复联网后，此页面会自动重新加载。</string>
+    <string name="state_error_not_found_title">内容已不存在</string>
+    <string name="state_error_not_found_body">它可能已被删除，或链接有误。</string>
+    <string name="state_error_not_allowed_title">你没有访问权限</string>
+    <string name="state_error_not_allowed_body">请团队成员为你开通访问权限，或使用其他账号登录。</string>
+    <string name="state_error_server_title">我们这边出了问题</string>
+    <string name="state_error_server_body">请稍后重试。如果问题持续出现，请联系支持团队。</string>
+    <string name="state_error_unknown_title">无法加载</string>
+    <string name="state_error_unknown_body">请重试。如果问题持续出现，请联系支持团队。</string>
+    <string name="state_refresh_offline">无法刷新。请检查网络连接。</string>
+    <string name="state_refresh_failed">无法刷新。请重试。</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="state_loading">Cargando</string>
+    <string name="state_retry">Reintentar</string>
+    <string name="state_go_back">Volver</string>
+    <string name="state_offline_title">Estás sin conexión</string>
+    <string name="state_offline_body">Revisa tu conexión. Esta pantalla se recarga sola cuando vuelvas a estar en línea.</string>
+    <string name="state_error_not_found_title">Esto ya no está aquí</string>
+    <string name="state_error_not_found_body">Puede que se haya eliminado, o el enlace es incorrecto.</string>
+    <string name="state_error_not_allowed_title">No tienes acceso a esto</string>
+    <string name="state_error_not_allowed_body">Pide a alguien del equipo que te dé acceso, o inicia sesión con otra cuenta.</string>
+    <string name="state_error_server_title">Algo salió mal de nuestro lado</string>
+    <string name="state_error_server_body">Vuelve a intentarlo en un momento. Si sigue pasando, contacta con soporte.</string>
+    <string name="state_error_unknown_title">No se pudo cargar</string>
+    <string name="state_error_unknown_body">Vuelve a intentarlo. Si sigue pasando, contacta con soporte.</string>
+    <string name="state_refresh_offline">No se pudo actualizar. Revisa tu conexión.</string>
+    <string name="state_refresh_failed">No se pudo actualizar. Vuelve a intentarlo.</string>
+</resources>

@@ -1,0 +1,47 @@
+{
+  "name": "@anatero/mvi-react",
+  "version": "1.0.0",
+  "description": "React over com.anatero.kmp:mvi's ViewModels: useViewModel, pages kept for Back, and Kotlin values read without a copy per render",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anaterohq/anatero-kmp-mvi.git",
+    "directory": "react"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.2.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.7"
+  },
+  "homepage": "https://github.com/anaterohq/anatero-kmp-mvi/tree/main/react#readme",
+  "bugs": "https://github.com/anaterohq/anatero-kmp-mvi/issues",
+  "sideEffects": false
+}
