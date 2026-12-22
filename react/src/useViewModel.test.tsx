@@ -1,8 +1,8 @@
 import { act, render } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { describe, expect, it } from 'vitest'
-import type { Handler, ViewModelClass } from './handler'
-import { createUseViewModel } from './useViewModel'
+import type { Handler, ViewModelClass } from './handler.js'
+import { createUseViewModel } from './useViewModel.js'
 
 class FakeViewModel {}
 

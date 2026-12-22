@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { list, num, screenStates } from './kotlin'
+import { list, num, screenStates } from './kotlin.js'
 
 const kt = <T>(items: T[]) => ({ asJsReadonlyArrayView: () => items as readonly T[] })
 
