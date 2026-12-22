@@ -1,6 +1,6 @@
 {
   "name": "@anatero/mvi-react",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "React over com.anatero.kmp:mvi's ViewModels: useViewModel, pages kept for Back, and Kotlin values read without a copy per render",
   "license": "Apache-2.0",
   "repository": {
@@ -25,7 +25,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
+    "check:node": "node --input-type=module -e \"import('@anatero/mvi-react').then(m => { if (typeof m.createUseViewModel !== 'function') throw new Error('createUseViewModel is missing') })\"",
+    "prepack": "npm run build && npm run check:node",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

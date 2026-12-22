@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { currentEntry } from './entryState'
-import type { Handler, ViewModelClass, ViewModelOf } from './handler'
-import { park, peekParked, takeParked, type Keep } from './parking'
+import { currentEntry } from './entryState.js'
+import type { Handler, ViewModelClass, ViewModelOf } from './handler.js'
+import { park, peekParked, takeParked, type Keep } from './parking.js'
 
 /**
  * The `useViewModel` hook over the project's [viewModelOf], made once where the project wires its bridge:
